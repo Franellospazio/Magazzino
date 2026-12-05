@@ -1,0 +1,359 @@
+/* ═══════════════════════════════════════════════════════════════════════════
+   TEMA NATALIZIO — solo grafica.
+   Ogni regola vale SOLO quando l'<html> ha la classe «tema-natale», che mette
+   natale.js. Se il tema è spento questo file non cambia niente: il sito resta
+   esattamente com'era, sfondo 1.jpg compreso (style.css non è toccato).
+   Le decorazioni non si possono cliccare: pointer-events: none ovunque.
+   ═══════════════════════════════════════════════════════════════════════════ */
+
+html.tema-natale {
+  --n-notte: #0f2240;
+  --n-notte-2: #1a3a60;
+  --n-orizzonte: #2c5680;
+  --n-neve: #f5f8fc;
+  --n-bacca: #c62f3b;
+  --n-oro: #e8b64c;
+  --n-abete: #1f6b4f;
+  --n-vetro: #cfeef7;
+  --n-mano: 'Kalam', 'Segoe Print', 'Comic Sans MS', cursive;
+}
+
+/* ── cielo notturno al posto della foto (solo con il tema) ──────────────── */
+html.tema-natale[data-natale="piena"],
+html.tema-natale[data-natale="piena"] body {
+  background: var(--n-notte) linear-gradient(180deg, var(--n-notte) 0%, var(--n-notte-2) 58%, var(--n-orizzonte) 100%) no-repeat fixed;
+  background-size: cover;
+}
+
+/* ── la scena: livello fisso dietro ai contenuti ─────────────────────────── */
+html.tema-natale .natale-scena {
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  overflow: hidden;
+}
+html.tema-natale .natale-scena * { pointer-events: none; }
+
+html.tema-natale .natale-stelle {
+  position: absolute;
+  inset: 0 0 30% 0;
+  background-image:
+    radial-gradient(1.2px 1.2px at 8% 12%, #fff 60%, transparent),
+    radial-gradient(1px 1px at 22% 30%, #fff 60%, transparent),
+    radial-gradient(1.4px 1.4px at 35% 8%, #fff 60%, transparent),
+    radial-gradient(1px 1px at 47% 22%, #dfe9ff 60%, transparent),
+    radial-gradient(1.3px 1.3px at 63% 14%, #fff 60%, transparent),
+    radial-gradient(1px 1px at 72% 34%, #fff 60%, transparent),
+    radial-gradient(1.5px 1.5px at 88% 20%, #fff7d6 60%, transparent),
+    radial-gradient(1px 1px at 94% 42%, #fff 60%, transparent),
+    radial-gradient(1px 1px at 15% 48%, #dfe9ff 60%, transparent),
+    radial-gradient(1.2px 1.2px at 56% 46%, #fff 60%, transparent);
+  opacity: .8;
+}
+
+html.tema-natale .natale-luna {
+  position: absolute;
+  top: 7vh;
+  right: 9vw;
+  width: 74px;
+  height: 74px;
+  border-radius: 50%;
+  background: radial-gradient(circle at 38% 36%, #fffaf0 0%, #f6ecd0 55%, #e7d7ad 100%);
+  box-shadow: 0 0 40px 10px rgba(255, 240, 200, .18), 0 0 120px 40px rgba(255, 240, 200, .08);
+}
+html.tema-natale .natale-luna::after {           /* crateri appena accennati */
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: 50%;
+  background:
+    radial-gradient(circle at 62% 58%, rgba(196, 176, 130, .35) 0 7px, transparent 8px),
+    radial-gradient(circle at 34% 66%, rgba(196, 176, 130, .25) 0 5px, transparent 6px),
+    radial-gradient(circle at 56% 30%, rgba(196, 176, 130, .22) 0 4px, transparent 5px);
+}
+
+html.tema-natale .natale-colline {
+  position: absolute;
+  left: 0; right: 0; bottom: 0;
+  height: 18vh;
+  min-height: 90px;
+}
+html.tema-natale .natale-colline svg { width: 100%; height: 100%; display: block; }
+
+html.tema-natale .natale-neve {
+  position: absolute;
+  inset: 0;
+}
+
+/* illustrazioni ai lati: solo dove c'è posto accanto alla colonna centrale */
+html.tema-natale .natale-albero,
+html.tema-natale .natale-pupazzo { display: none; }
+
+@media (min-width: 1280px) and (min-height: 640px) {
+  html.tema-natale .natale-albero,
+  html.tema-natale .natale-pupazzo {
+    display: block;
+    position: absolute;
+    bottom: calc(18vh - 46px);
+  }
+  html.tema-natale .natale-albero { width: 230px; left: calc(50% - 540px); }
+  html.tema-natale .natale-pupazzo { width: 180px; left: calc(50% + 320px); }
+  html.tema-natale[data-natale-pagina="login"] .natale-albero { left: calc(50% - 470px); }
+  html.tema-natale[data-natale-pagina="login"] .natale-pupazzo { left: calc(50% + 260px); }
+  html.tema-natale .natale-albero svg,
+  html.tema-natale .natale-pupazzo svg { width: 100%; height: auto; display: block; overflow: visible; }
+}
+
+/* cartellini scritti a mano */
+html.tema-natale .natale-cartellino {
+  position: absolute;
+  right: -130px;
+  bottom: 4px;
+  padding: 8px 14px 8px 22px;
+  background: #e9d3a6;
+  color: #5a3b1c;
+  font: 700 17px/1.15 var(--n-mano);
+  border-radius: 4px 10px 10px 4px;
+  transform: rotate(-7deg);
+  box-shadow: 0 6px 14px rgba(0, 0, 0, .28);
+  white-space: nowrap;
+}
+html.tema-natale .natale-cartellino::before {     /* il buchino col filo */
+  content: "";
+  position: absolute;
+  left: 7px; top: 50%;
+  width: 7px; height: 7px;
+  margin-top: -3.5px;
+  border-radius: 50%;
+  background: var(--n-notte-2);
+}
+html.tema-natale .natale-cartellino--nome {
+  right: auto;
+  left: -70px;
+  bottom: 30px;
+  font-size: 15px;
+  transform: rotate(5deg);
+}
+
+/* ── festone di lucine ───────────────────────────────────────────────────── */
+html.tema-natale .natale-festone {
+  position: absolute;
+  top: 0; left: 0;
+  width: 100%;
+  height: 40px;
+  z-index: 2;
+  pointer-events: none;
+  overflow: hidden;
+}
+html.tema-natale .natale-festone svg { display: block; }
+html.tema-natale .nt-lampadina .nt-vetro {
+  filter: drop-shadow(0 0 4px var(--c));
+}
+html.tema-natale[data-natale="leggera"] .natale-festone { z-index: 99; }  /* sotto ai menu a tendina */
+
+/* ── la slitta ───────────────────────────────────────────────────────────── */
+/* passa SOPRA ai contenuti (una volta, pochi secondi) ma non si può
+   cliccare e resta sotto alle finestre */
+html.tema-natale .natale-slitta {
+  position: fixed;
+  z-index: 3;
+  pointer-events: none;
+  top: 9vh;
+  left: 0;
+  width: 220px;
+  opacity: 0;
+  transform: translateX(-260px);
+}
+html.tema-natale .natale-slitta svg { width: 100%; height: auto; display: block; }
+html.tema-natale .natale-slitta.in-volo { animation: nt-volo 9s cubic-bezier(.45, .05, .4, 1) forwards; }
+
+/* ── le animazioni, tutte lente e piccole ────────────────────────────────── */
+@media (prefers-reduced-motion: no-preference) {
+  html.tema-natale .nt-lampadina .nt-vetro {
+    animation: nt-luce 3.2s ease-in-out infinite;
+    animation-delay: calc(var(--i) * -0.45s);
+  }
+  html.tema-natale .nt-bolla { animation: nt-bolla 4.2s ease-in infinite; }
+  html.tema-natale .nt-b2 { animation-delay: -1.6s; animation-duration: 5s; }
+  html.tema-natale .nt-b3 { animation-delay: -3s; animation-duration: 3.6s; }
+  html.tema-natale .nt-alone { animation: nt-respiro 4s ease-in-out infinite; transform-origin: 120px 38px; }
+  html.tema-natale .nt-fumo { animation: nt-fumo 3.4s ease-in-out infinite; }
+}
+@keyframes nt-luce { 0%, 100% { opacity: 1; } 50% { opacity: .55; } }
+@keyframes nt-bolla {
+  0% { transform: translateY(0); opacity: 0; }
+  15% { opacity: .9; }
+  100% { transform: translateY(-38px); opacity: 0; }
+}
+@keyframes nt-respiro { 0%, 100% { opacity: .55; transform: scale(.92); } 50% { opacity: 1; transform: scale(1.06); } }
+@keyframes nt-fumo {
+  0% { opacity: 0; transform: translateY(4px); }
+  40% { opacity: .85; }
+  100% { opacity: 0; transform: translateY(-10px); }
+}
+@keyframes nt-volo {
+  0%   { opacity: 0; transform: translate(-260px, 30px) rotate(-4deg); }
+  8%   { opacity: .95; }
+  50%  { transform: translate(calc(50vw - 110px), -10px) rotate(-2deg); }
+  92%  { opacity: .95; }
+  100% { opacity: 0; transform: translate(calc(100vw + 40px), -40px) rotate(-6deg); }
+}
+
+/* ═══ PAGINA PRINCIPALE (index) ═══════════════════════════════════════════ */
+html.tema-natale[data-natale-pagina="index"] .wrap { margin-top: 64px; }
+
+/* il pannello di ricerca diventa una lastra di ghiaccio, per leggere bene
+   i pulsanti sul cielo scuro */
+/* la lastra sta DIETRO al pannello (pseudo-elemento): misure e disposizione
+   dei pulsanti restano identiche all'originale */
+/* .wrap è già «position: relative; z-index: 1»: la lastra (z-index -1)
+   resta dentro di lei, dietro ricerca ed elenco */
+html.tema-natale[data-natale-pagina="index"] .wrap::before {
+  content: "";
+  position: absolute;
+  inset: -12px -12px -12px -12px;
+  z-index: -1;
+  pointer-events: none;
+  background: rgba(255, 255, 255, .10);
+  border: 1px solid rgba(255, 255, 255, .22);
+  border-radius: 16px;
+  -webkit-backdrop-filter: blur(6px);
+  backdrop-filter: blur(6px);
+  box-shadow: 0 18px 40px rgba(5, 14, 30, .35);
+}
+html.tema-natale[data-natale-pagina="index"] .searchTerm {
+  border-color: rgba(255, 255, 255, .85);
+  box-shadow: inset 0 1px 3px rgba(0, 0, 0, .08);
+}
+html.tema-natale[data-natale-pagina="index"] .searchTerm:focus {
+  border-color: var(--n-oro);
+  box-shadow: 0 0 0 3px rgba(232, 182, 76, .35);
+}
+
+/* neve appoggiata sopra i pulsanti (non cambia colori né funzioni) */
+/* (i pulsanti tondi in basso sono già «fixed»: la neve si appoggia lì sopra
+   senza cambiare la loro posizione; agli altri serve «relative») */
+html.tema-natale .searchButton,
+html.tema-natale #sottoscortaBtn,
+html.tema-natale #inOrdineBtn,
+html.tema-natale .categoriaMasterBtn,
+html.tema-natale[data-natale-pagina="login"] .btn {
+  position: relative;
+}
+
+html.tema-natale .searchButton::before,
+html.tema-natale #sottoscortaBtn::before,
+html.tema-natale #inOrdineBtn::before,
+html.tema-natale .categoriaMasterBtn::before,
+html.tema-natale #adminBtn::before,
+html.tema-natale #adrBtn::before,
+html.tema-natale #nuovoFornitoreBtn::before,
+html.tema-natale #statsBtn::before,
+html.tema-natale #lookupBtn::before,
+html.tema-natale #scanBtn::before,
+html.tema-natale #etichetteQrBtn::before,
+html.tema-natale[data-natale-pagina="login"] .btn::before {
+  content: "";
+  position: absolute;
+  left: 4px; right: 4px;
+  top: -7px;
+  height: 14px;
+  pointer-events: none;
+  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 120 14' preserveAspectRatio='none'%3E%3Cpath d='M0 9 C4 3 10 2 16 5 C22 1 30 1 36 5 C42 2 50 0 58 4 C66 1 74 2 80 5 C88 1 98 2 104 5 C110 2 116 4 120 8 L120 10 C116 10 114 13 110 12 C106 11 104 9 98 10 C92 11 90 14 84 12 C78 10 74 10 66 11 C58 12 54 14 48 11 C42 9 38 10 30 11 C24 12 20 14 14 11 C8 9 4 11 0 11 Z' fill='%23fff'/%3E%3Cpath d='M0 9 C4 3 10 2 16 5 C22 1 30 1 36 5 C42 2 50 0 58 4 C66 1 74 2 80 5 C88 1 98 2 104 5 C110 2 116 4 120 8' fill='none' stroke='%23dbe8f3' stroke-width='.8'/%3E%3C/svg%3E") no-repeat center / 100% 100%;
+  filter: drop-shadow(0 1.5px 1px rgba(20, 40, 70, .25));
+}
+@media (hover: hover) {      /* sui telefoni l'«hover» resterebbe appiccicato */
+  html.tema-natale .searchButton:hover,
+  html.tema-natale #sottoscortaBtn:hover,
+  html.tema-natale #inOrdineBtn:hover,
+  html.tema-natale .categoriaMasterBtn:hover {
+    transform: translateY(-1px);
+    box-shadow: 0 6px 16px rgba(5, 14, 30, .35), 0 0 0 2px rgba(232, 182, 76, .55);
+  }
+}
+html.tema-natale .searchButton:focus-visible,
+html.tema-natale #sottoscortaBtn:focus-visible,
+html.tema-natale #inOrdineBtn:focus-visible,
+html.tema-natale .categoriaMasterBtn:focus-visible {
+  outline: 3px solid var(--n-oro);
+  outline-offset: 2px;
+}
+
+/* elenco dei prodotti: bordo a nastro rosso e oro, ombra morbida */
+html.tema-natale[data-natale-pagina="index"] .results {
+  border-color: transparent;
+  border-radius: 10px;
+  box-shadow: inset 0 4px 0 var(--n-bacca), inset 0 6px 0 var(--n-oro), 0 16px 36px rgba(5, 14, 30, .35);
+}
+html.tema-natale[data-natale-pagina="index"] .results:empty { box-shadow: none; }
+html.tema-natale[data-natale-pagina="index"] .results li:hover { background: #eef6fb; }
+
+/* la finestra della giacenza: un pacchetto col fiocco */
+html.tema-natale .modal-content {
+  position: relative;
+  border: none;
+  border-top: 6px solid var(--n-bacca);
+  box-shadow: 0 0 0 1px rgba(255, 255, 255, .5), 0 24px 60px rgba(5, 14, 30, .5);
+}
+html.tema-natale .modal-content::before {      /* dentro al bordo: la finestra scorre */
+  content: "";
+  position: absolute;
+  left: 14px;
+  top: 4px;
+  width: 46px;
+  height: 29px;
+  pointer-events: none;
+  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 54 34'%3E%3Cpath d='M27 17 C14 2 2 6 6 15 C9 22 20 20 27 17 Z' fill='%23c62f3b'/%3E%3Cpath d='M27 17 C40 2 52 6 48 15 C45 22 34 20 27 17 Z' fill='%23c62f3b'/%3E%3Cpath d='M25 18 L18 33 L22 32 L27 20 Z M29 18 L36 33 L32 32 L27 20 Z' fill='%23a3222e'/%3E%3Ccircle cx='27' cy='17' r='4.5' fill='%23e8b64c'/%3E%3C/svg%3E") no-repeat center / contain;
+}
+html.tema-natale .modal { background-color: rgba(8, 18, 36, .55); }
+
+/* il banner «sola lettura» e gli altri messaggi restano com'erano */
+
+/* ═══ LOGIN ═══════════════════════════════════════════════════════════════ */
+html.tema-natale[data-natale-pagina="login"] .login-card {
+  position: relative;
+  z-index: 1;
+  border-top: 6px solid var(--n-bacca);
+  box-shadow: 0 0 0 1px rgba(255, 255, 255, .4), 0 30px 70px rgba(5, 14, 30, .5);
+}
+html.tema-natale[data-natale-pagina="login"] .login-card::before {
+  content: "";
+  position: absolute;
+  left: 50%;
+  top: -26px;
+  width: 70px;
+  height: 44px;
+  margin-left: -35px;
+  pointer-events: none;
+  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 54 34'%3E%3Cpath d='M27 17 C14 2 2 6 6 15 C9 22 20 20 27 17 Z' fill='%23c62f3b'/%3E%3Cpath d='M27 17 C40 2 52 6 48 15 C45 22 34 20 27 17 Z' fill='%23c62f3b'/%3E%3Cpath d='M25 18 L18 33 L22 32 L27 20 Z M29 18 L36 33 L32 32 L27 20 Z' fill='%23a3222e'/%3E%3Ccircle cx='27' cy='17' r='4.5' fill='%23e8b64c'/%3E%3C/svg%3E") no-repeat center / contain;
+}
+html.tema-natale[data-natale-pagina="login"] .btn:focus-visible { outline: 3px solid var(--n-oro); outline-offset: 2px; }
+
+/* ═══ PAGINE «LEGGERE» (scan, ricerca batch, statistiche) ═════════════════ */
+/* solo il festone sotto l'intestazione e un filo d'oro: niente neve né
+   disegni, per non disturbare fotocamera, tabelle e grafici */
+html.tema-natale[data-natale-pagina="scan"] .header {
+  background: linear-gradient(90deg, rgba(31, 107, 79, .55), rgba(15, 34, 64, .6) 60%, rgba(198, 47, 59, .45));
+  box-shadow: inset 0 -2px 0 rgba(232, 182, 76, .6);
+}
+html.tema-natale[data-natale-pagina="lookup"] header,
+html.tema-natale[data-natale-pagina="stats"] header {
+  box-shadow: inset 0 -2px 0 rgba(232, 182, 76, .7);
+}
+html.tema-natale[data-natale="leggera"] .natale-festone { height: 34px; }
+
+/* ═══ SCHERMI PICCOLI ═════════════════════════════════════════════════════ */
+@media (max-width: 600px) {
+  html.tema-natale .natale-luna { width: 48px; height: 48px; top: 64px; right: 6vw; }
+  html.tema-natale .natale-slitta { width: 150px; top: 11vh; }
+  html.tema-natale .natale-colline { height: 12vh; min-height: 70px; }
+  html.tema-natale[data-natale-pagina="index"] .wrap { margin-top: 52px; }
+}
+
+/* ═══ STAMPA: solo il contenuto, come sempre ══════════════════════════════ */
+@media print {
+  html.tema-natale .natale-scena,
+  html.tema-natale .natale-festone { display: none !important; }
+  html.tema-natale, html.tema-natale body { background: #fff !important; }
+}
