@@ -235,6 +235,7 @@ html.tema-natale[data-natale-pagina="index"] .searchTerm:focus {
 /* (i pulsanti tondi in basso sono già «fixed»: la neve si appoggia lì sopra
    senza cambiare la loro posizione; agli altri serve «relative») */
 html.tema-natale .searchButton,
+html.tema-natale #preferitiBtn,
 html.tema-natale #sottoscortaBtn,
 html.tema-natale #inOrdineBtn,
 html.tema-natale .categoriaMasterBtn,
@@ -243,6 +244,7 @@ html.tema-natale[data-natale-pagina="login"] .btn {
 }
 
 html.tema-natale .searchButton::before,
+html.tema-natale #preferitiBtn::before,
 html.tema-natale #sottoscortaBtn::before,
 html.tema-natale #inOrdineBtn::before,
 html.tema-natale .categoriaMasterBtn::before,
@@ -265,6 +267,7 @@ html.tema-natale[data-natale-pagina="login"] .btn::before {
 }
 @media (hover: hover) {      /* sui telefoni l'«hover» resterebbe appiccicato */
   html.tema-natale .searchButton:hover,
+  html.tema-natale #preferitiBtn:hover,
   html.tema-natale #sottoscortaBtn:hover,
   html.tema-natale #inOrdineBtn:hover,
   html.tema-natale .categoriaMasterBtn:hover {
@@ -273,6 +276,7 @@ html.tema-natale[data-natale-pagina="login"] .btn::before {
   }
 }
 html.tema-natale .searchButton:focus-visible,
+html.tema-natale #preferitiBtn:focus-visible,
 html.tema-natale #sottoscortaBtn:focus-visible,
 html.tema-natale #inOrdineBtn:focus-visible,
 html.tema-natale .categoriaMasterBtn:focus-visible {
